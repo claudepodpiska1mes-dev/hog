@@ -1,6 +1,15 @@
 # Прогресс
 
 ## 📍 Где остановились
+**🌐 Сайт опубликован: https://claudepodpiska1mes-dev.github.io/hog/** (2026-12-06).
+Репозиторий `claudepodpiska1mes-dev/hog` (публичный), автодеплой GitHub Actions → Pages при push
+в main работает (run success). Секреты `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` заданы в репо.
+Для сборки в CI обновлён `@vitejs/plugin-react` до v6 (v4 не совместим с vite 8 → `npm ci` падал).
+Проверено: страница 200, гербы 200, логин teststudent1 на живой базе 200.
+Секреты (service_role, пароли) в git НЕ попали; `.claude/`, `.agents/` в .gitignore.
+Владельцу посоветовано отозвать оба GitHub-токена после настройки (засветились в чате).
+Решение #8 (гербы не рисуем) НЕ менялось — владелец намекнул «можешь рисовать», ждём явного «да, поменяли».
+
 **Проект развёрнут на настоящем Supabase-проекте и прошёл полный сквозной прогон в браузере.**
 Владелец сам прислал (2026-12-06) реальные credentials (Supabase project ref `khgfyeztvlqyxysxllge`,
 publishable/secret ключи, пароль БД, GitHub PAT) и подключил официальный Supabase MCP-сервер —
@@ -388,3 +397,5 @@ Supabase (нет проекта у владельца).**
   добавлен `startedRef`-guard, подтверждено SQL-проверкой (1 сессия вместо 2 на 4 разных играх
   после фикса). Итог: все 6 испытаний и все 6 мини-игр подтверждены рабочими на реальном
   Supabase-проекте, не только написанными.
+- 2026-12-06 — git init + push в GitHub `claudepodpiska1mes-dev/hog`, секреты сборки, включён
+  GitHub Pages (workflow), починен CI (plugin-react v6). Сайт живой: https://claudepodpiska1mes-dev.github.io/hog/
