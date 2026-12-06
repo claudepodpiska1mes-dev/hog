@@ -32,7 +32,7 @@ export default function HouseCrest({ house, crestUrl, size = 'md', className = '
   if (stage === 'png') {
     return (
       <img
-        src={`/crests/${house}.png`}
+        src={`${import.meta.env.BASE_URL}crests/${house}.png`}
         alt={`Герб факультета`}
         className={classes}
         style={style}
@@ -43,7 +43,7 @@ export default function HouseCrest({ house, crestUrl, size = 'md', className = '
   if (stage === 'svg') {
     return (
       <img
-        src={`/crests/${house}.svg`}
+        src={`${import.meta.env.BASE_URL}crests/${house}.svg`}
         alt={`Герб факультета`}
         className={classes}
         style={style}

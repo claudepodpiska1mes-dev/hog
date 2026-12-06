@@ -44,9 +44,22 @@ const MESSAGES = {
 };
 
 const DEFAULT_MESSAGE = 'Что-то пошло не так. Попробуй ещё раз.';
+const NETWORK_MESSAGE =
+  'Нет связи с сервером. Проверь интернет; если включён VPN или блокировщик рекламы — попробуй без них.';
+
+// Браузеры по-разному называют сбой сети: Chrome «Failed to fetch», Safari «Load failed»,
+// Firefox «NetworkError…»; supabase-js оборачивает это в AuthRetryableFetchError.
+function isNetworkError(error, code) {
+  return (
+    error?.name === 'AuthRetryableFetchError' ||
+    /failed to fetch|load failed|networkerror|network request failed/i.test(code)
+  );
+}
 
 // error — то, что приходит из supabase-js (RPC) или из fetch-ответа Edge Function.
 export function translateError(error) {
   const code = (error?.message || error?.error || '').trim();
-  return MESSAGES[code] || DEFAULT_MESSAGE;
+  if (MESSAGES[code]) return MESSAGES[code];
+  if (isNetworkError(error, code)) return NETWORK_MESSAGE;
+  return DEFAULT_MESSAGE;
 }
