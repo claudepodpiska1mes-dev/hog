@@ -1,0 +1,63 @@
+.sorting__title {
+  text-align: center;
+  color: var(--gold-300);
+  margin-bottom: var(--space-6);
+}
+
+.sorting__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.sorting__question {
+  width: 100%;
+  max-width: 560px;
+}
+
+.sorting__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sorting__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.1rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.sorting__option input {
+  width: 20px;
+  height: 20px;
+}
+
+.sorting__error {
+  color: var(--burgundy-600);
+  font-weight: 600;
+}
+
+.sorting--ceremony {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sorting__ceremony-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.sorting__ceremony-reveal h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}

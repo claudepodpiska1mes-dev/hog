@@ -1,0 +1,39 @@
+/* Общая мелкая анимация. Крупные "моменты" (церемония распределения, взрыв награды)
+   живут рядом со своими компонентами, не здесь. */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  45% { opacity: 0.92; filter: brightness(0.96); }
+  55% { opacity: 1; filter: brightness(1.05); }
+  70% { opacity: 0.95; filter: brightness(0.98); }
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.candle-flicker {
+  animation: candle-flicker 3.2s ease-in-out infinite;
+}
+
+.gold-shimmer {
+  background: linear-gradient(110deg, transparent 40%, rgba(232, 207, 138, 0.35) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: gold-shimmer 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .candle-flicker, .gold-shimmer {
+    animation: none !important;
+  }
+}

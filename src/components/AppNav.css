@@ -1,0 +1,96 @@
+/* CSS не умеет var() внутри @media — 1024px здесь должен совпадать с --bp-desktop в theme.css. */
+
+.app-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.app-nav__item {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  color: var(--text-300);
+  cursor: pointer;
+  border-radius: 14px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.app-nav__item--active {
+  color: var(--gold-300);
+  box-shadow: var(--neu-pressed);
+}
+
+.app-nav__icon {
+  font-size: 1.3rem;
+}
+
+/* --- Мобильная/планшетная версия: нижняя плавающая панель --- */
+.app-nav--bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  justify-content: space-around;
+  background: var(--night-800);
+  box-shadow: var(--neu-raised);
+  padding: 0.5rem clamp(0.5rem, 3vw, 1.5rem);
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+.app-nav--bottom .app-nav__item {
+  flex: 1;
+  padding: 0.4rem 0.3rem;
+}
+
+.app-nav--side {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .app-nav--bottom {
+    display: none;
+  }
+
+  .app-nav--side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    padding: 2rem 1rem;
+    background: var(--night-800);
+    box-shadow: var(--neu-raised);
+    z-index: 20;
+  }
+
+  .app-nav--side .app-nav__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .app-nav--side .app-nav__icon {
+    font-size: 1.2rem;
+  }
+
+  .app-nav__item--signout {
+    margin-top: auto;
+    color: var(--burgundy-400);
+    background: none;
+    border: none;
+    font: inherit;
+  }
+}

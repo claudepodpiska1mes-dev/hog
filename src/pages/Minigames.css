@@ -1,0 +1,22 @@
+.minigames__title {
+  color: var(--gold-300);
+  margin-bottom: var(--space-4);
+}
+
+.minigames__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.minigames__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.minigames__meta {
+  color: var(--text-300);
+  font-size: 0.85rem;
+}

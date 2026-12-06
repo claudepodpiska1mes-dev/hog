@@ -1,0 +1,11 @@
+.app-layout__content {
+  min-height: 100vh;
+  padding: var(--space-6) 0 calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .app-layout__content {
+    padding: var(--space-8) 0;
+    margin-left: 220px;
+  }
+}

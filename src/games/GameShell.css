@@ -1,0 +1,32 @@
+.game-shell__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.game-shell__header h1 {
+  color: var(--gold-300);
+}
+
+.game-shell__timer {
+  font-family: var(--font-heading);
+  color: var(--gold-300);
+  background: var(--night-800);
+  box-shadow: var(--neu-raised-sm);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.game-shell__rules {
+  color: var(--text-300);
+  margin-bottom: var(--space-4);
+}
+
+.game-shell__result--win h1 {
+  color: var(--success-500);
+}
+
+.game-shell__result--lose h1 {
+  color: var(--burgundy-400);
+}

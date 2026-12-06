@@ -1,0 +1,44 @@
+.memory-game__progress {
+  text-align: center;
+  color: var(--text-300);
+  margin-bottom: var(--space-4);
+}
+
+.memory-game__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.memory-game__card {
+  aspect-ratio: 1;
+  font-size: 1.8rem;
+  background: var(--night-800);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-raised-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-300);
+  min-height: 44px;
+  transition: box-shadow 0.15s ease;
+}
+
+.memory-game__card--up {
+  box-shadow: var(--neu-pressed);
+}
+
+.memory-game__card--matched {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-game__card {
+    transition: none;
+  }
+}

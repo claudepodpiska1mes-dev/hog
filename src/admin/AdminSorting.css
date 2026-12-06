@@ -1,0 +1,81 @@
+.admin-sorting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.admin-sorting h1 {
+  color: var(--gold-300);
+}
+
+.admin-sorting__error {
+  color: var(--burgundy-400);
+}
+
+.admin-sorting__add {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.admin-sorting__add input {
+  flex: 1;
+  padding: 0.5rem 0.7rem;
+  background: var(--night-700);
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  border-radius: 10px;
+  color: var(--text-100);
+  min-height: 44px;
+}
+
+.admin-sorting__question {
+  background: var(--night-800);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-raised);
+  padding: var(--space-4);
+}
+
+.admin-sorting__question header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin-sorting__question h2 {
+  font-size: 1.05rem;
+}
+
+.admin-sorting__question-actions button,
+.admin-sorting__add-option {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  background: var(--night-700);
+  color: var(--text-100);
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  min-height: 36px;
+  margin-left: 0.3rem;
+}
+
+.admin-sorting__question ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0;
+}
+
+.admin-sorting__question li {
+  padding: 0.3rem 0;
+  color: var(--text-300);
+  font-size: 0.9rem;
+}
+
+.admin-sorting__question li button {
+  background: none;
+  border: none;
+  color: var(--burgundy-400);
+  cursor: pointer;
+  margin-left: 0.5rem;
+}

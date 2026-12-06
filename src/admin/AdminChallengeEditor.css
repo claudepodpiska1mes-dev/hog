@@ -1,0 +1,104 @@
+.admin-challenge-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 560px;
+}
+
+.admin-challenge-editor a {
+  color: var(--text-300);
+}
+
+.admin-challenge-editor h1 {
+  color: var(--gold-300);
+}
+
+.admin-challenge-editor__error {
+  color: var(--burgundy-400);
+}
+
+.admin-challenge-editor__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-challenge-editor__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+}
+
+.admin-challenge-editor__form input[type='text'],
+.admin-challenge-editor__form input[type='number'],
+.admin-challenge-editor__form input:not([type]),
+.admin-challenge-editor__form textarea,
+.admin-challenge-editor__form select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  background: var(--night-700);
+  color: var(--text-100);
+  min-height: 44px;
+}
+
+.admin-challenge-editor__checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin-challenge-editor__options {
+  background: var(--night-800);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin-challenge-editor__option-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin-challenge-editor__option-row input[type='text'],
+.admin-challenge-editor__option-row input:not([type]) {
+  flex: 1;
+}
+
+.admin-challenge-editor__hint {
+  color: var(--text-300);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.admin-challenge-editor__form fieldset {
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin-challenge-editor__form fieldset input {
+  font-family: var(--font-body);
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  background: var(--night-700);
+  color: var(--text-100);
+  min-height: 44px;
+}
+
+.admin-challenge-editor__numbers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}

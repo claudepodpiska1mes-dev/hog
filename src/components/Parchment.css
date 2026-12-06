@@ -1,0 +1,15 @@
+/* Пергаментный свиток — для содержательных блоков (текст задания, профиль, история).
+   Не неоморфизм: это тёплый бумажный материал, а не резной камень UI-"хрома". */
+
+.parchment {
+  background: linear-gradient(165deg, var(--parchment-100), var(--parchment-300));
+  color: var(--ink-900);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 162, 74, 0.4);
+  position: relative;
+}
+
+.parchment h2, .parchment h3 {
+  color: var(--ink-900);
+}

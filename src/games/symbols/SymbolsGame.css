@@ -1,0 +1,43 @@
+.symbols-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.symbols-game__hint {
+  color: var(--text-300);
+  max-width: 420px;
+}
+
+.symbols-game__encoded {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-300);
+  background: var(--night-800);
+  box-shadow: var(--neu-pressed);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  max-width: 480px;
+}
+
+.symbols-game__form {
+  display: flex;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 420px;
+}
+
+.symbols-game__form input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  background: var(--night-700);
+  color: var(--text-100);
+  min-height: 44px;
+}

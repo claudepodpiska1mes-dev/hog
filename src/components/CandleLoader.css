@@ -1,0 +1,14 @@
+.candle-loader {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-300);
+  font-family: var(--font-heading);
+}
+
+.candle-loader__flame {
+  font-size: 2.5rem;
+}

@@ -1,0 +1,45 @@
+.history__title {
+  color: var(--gold-300);
+  margin-bottom: var(--space-4);
+}
+
+.history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.history__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--night-800);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--neu-raised-sm);
+}
+
+.history__reason {
+  font-family: var(--font-heading);
+}
+
+.history__date {
+  color: var(--text-300);
+  font-size: 0.85rem;
+}
+
+.history__amount {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.history__amount--positive {
+  color: var(--success-500);
+}
+
+.history__amount--negative {
+  color: var(--burgundy-400);
+}

@@ -1,0 +1,7 @@
+/* Акцент факультета — переопределяет --accent-500/--accent-300 из theme.css.
+   Ставится как data-house="<id>" на <body> после распределения (и для превью в админке). */
+
+body[data-house="gryffindor"] { --accent-500: #7f0909; --accent-300: #ffc500; }
+body[data-house="slytherin"] { --accent-500: #1a472a; --accent-300: #aaaaaa; }
+body[data-house="ravenclaw"] { --accent-500: #0e1a40; --accent-300: #946b2d; }
+body[data-house="hufflepuff"] { --accent-500: #ecb939; --accent-300: #372e29; }

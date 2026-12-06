@@ -1,0 +1,32 @@
+.challenge-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.challenge-view__back {
+  color: var(--text-300);
+  text-decoration: none;
+}
+
+.challenge-view__hints p {
+  margin: 0 0 var(--space-2);
+}
+
+.challenge-view__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.challenge-view__error {
+  color: var(--burgundy-600);
+  font-weight: 600;
+  margin: 0;
+}
+
+.challenge-view__result--success p {
+  color: var(--success-500);
+  font-weight: 600;
+  margin: 0;
+}

@@ -1,0 +1,41 @@
+.artifacts-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.artifacts-game__hint {
+  color: var(--text-300);
+  max-width: 420px;
+}
+
+.artifacts-game__zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-2);
+  max-width: 560px;
+}
+
+.artifacts-game__zone {
+  min-height: 56px;
+  padding: 0.6rem 1rem;
+  background: var(--night-800);
+  color: var(--text-100);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-raised-sm);
+  cursor: pointer;
+  font-family: var(--font-heading);
+}
+
+.artifacts-game__zone--selected {
+  color: var(--gold-300);
+  box-shadow: var(--neu-pressed), 0 0 0 1px var(--gold-500);
+}
+
+.artifacts-game__count {
+  color: var(--text-300);
+  font-size: 0.9rem;
+}

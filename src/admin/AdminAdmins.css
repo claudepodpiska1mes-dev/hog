@@ -1,0 +1,75 @@
+.admin-admins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 640px;
+}
+
+.admin-admins h1 {
+  color: var(--gold-300);
+}
+
+.admin-admins__error {
+  color: var(--burgundy-400);
+}
+
+.admin-admins__create {
+  background: var(--night-800);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-raised);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.admin-admins__create input {
+  font-family: var(--font-body);
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  background: var(--night-700);
+  color: var(--text-100);
+  min-height: 44px;
+}
+
+.admin-admins__perms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-300);
+}
+
+.admin-admins__perms label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.admin-admins__password {
+  color: var(--success-500);
+}
+
+.admin-admins__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.admin-admins__list li {
+  background: var(--night-800);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-raised-sm);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin-admins__all {
+  color: var(--gold-300);
+  font-size: 0.85rem;
+}

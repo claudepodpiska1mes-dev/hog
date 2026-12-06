@@ -1,0 +1,49 @@
+.gold-button {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.8rem;
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  transition: box-shadow 0.12s ease, transform 0.12s ease, opacity 0.12s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.gold-button--primary {
+  color: var(--gold-300);
+  background: linear-gradient(150deg, var(--burgundy-400), var(--burgundy-600));
+  box-shadow: var(--neu-raised-sm);
+}
+
+.gold-button--secondary {
+  color: var(--text-100);
+  background: var(--night-800);
+  box-shadow: var(--neu-raised-sm), var(--neu-gold-hairline);
+}
+
+.gold-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.gold-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--neu-pressed);
+}
+
+.gold-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-button {
+    transition: none;
+  }
+}

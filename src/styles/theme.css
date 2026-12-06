@@ -1,0 +1,113 @@
+/* Design tokens — see .claude/skills/hogwarts-ui/SKILL.md for the rules behind these. */
+
+:root {
+  /* --- Цвета --- */
+  --night-900: #070b16;
+  --night-800: #0d1424;
+  --night-700: #16203a;
+  --gold-500: #c9a24a;
+  --gold-300: #e8cf8a;
+  --burgundy-600: #6e1423;
+  --burgundy-400: #9b2335;
+  --parchment-100: #f3e7c9;
+  --parchment-300: #dcc79b;
+  --ink-900: #2a1d0f;
+  --text-100: #efe6d2;
+  --text-300: #b9ad94;
+
+  --danger-500: #c0392b;
+  --success-500: #4c9a5a;
+
+  /* --- Тёмный неоморфизм: резной камень/тиснёная кожа, не светлый пластик --- */
+  --neu-dark: rgba(0, 0, 0, 0.6);
+  --neu-light: rgba(255, 255, 255, 0.035);
+  --neu-raised: 8px 8px 16px var(--neu-dark), -5px -5px 14px var(--neu-light);
+  --neu-raised-sm: 5px 5px 11px var(--neu-dark), -3px -3px 9px var(--neu-light);
+  --neu-pressed: inset 5px 5px 10px rgba(0, 0, 0, 0.55), inset -3px -3px 8px rgba(255, 255, 255, 0.03);
+  --neu-gold-hairline: inset 0 0 0 1px rgba(201, 162, 74, 0.08);
+
+  /* --- Типографика ---
+     Cinzel/Cinzel Decorative НЕ имеют кириллицы (проверено по unicode-range в Google Fonts) —
+     весь текст в приложении русский, поэтому они тут намеренно не используются. */
+  --font-display: "Yeseva One", "PT Serif", serif;
+  --font-heading: "Philosopher", "PT Serif", serif;
+  --font-body: "Cormorant Garamond", "PT Serif", serif;
+  --font-sc: "Cormorant SC", "PT Serif", serif;
+
+  /* --- Отступы / радиусы --- */
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* --- Единственная точка правды для адаптивности --- */
+  --bp-desktop: 1024px;
+
+  /* --- Тема по умолчанию (до выбора факультета) --- */
+  --accent-500: var(--gold-500);
+  --accent-300: var(--gold-300);
+}
+
+/* Цвета факультета — в houses.css (ставится data-house на <body> после распределения). */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 30% 0%, var(--night-700), var(--night-900) 70%);
+  color: var(--text-100);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+a {
+  color: var(--gold-300);
+}
+
+/* Видимый фокус для клавиатуры — неоморфные тени сами по себе фокус не показывают. */
+:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* --- Утилиты неоморфизма: UI-"хром" (кнопки, бейджи, панели), не для Parchment-свитков --- */
+.neu-surface {
+  background: var(--night-800);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-raised), var(--neu-gold-hairline);
+}
+
+.neu-surface--pressed {
+  box-shadow: var(--neu-pressed);
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}

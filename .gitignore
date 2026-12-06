@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+supabase/.temp/
+.DS_Store
+Thumbs.db
+
+# Claude Code tooling (skills, agent config) — local dev tooling, not part of the product
+.claude/
+.agents/

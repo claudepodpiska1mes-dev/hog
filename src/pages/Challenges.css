@@ -1,0 +1,43 @@
+.challenges__title {
+  color: var(--gold-300);
+  margin-bottom: var(--space-4);
+}
+
+.challenges__category {
+  margin-bottom: var(--space-6);
+}
+
+.challenges__category h2 {
+  font-family: var(--font-heading);
+  color: var(--text-100);
+  margin-bottom: var(--space-2);
+}
+
+.challenges__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.challenges__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-100);
+  background: var(--night-800);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  min-height: 44px;
+  box-shadow: var(--neu-raised-sm);
+  font-family: var(--font-heading);
+}
+
+.challenges__status {
+  color: var(--gold-300);
+  font-size: 0.9rem;
+}
+
+.challenges__status--solved {
+  color: var(--success-500);
+}

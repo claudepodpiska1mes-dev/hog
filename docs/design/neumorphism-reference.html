@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neumorphism reference — Hogwarts UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Philosopher:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-900: #070b16; --night-800: #0d1424; --night-700: #16203a;
+    --gold-500: #c9a24a;  --gold-300: #e8cf8a;
+    --burgundy-600: #6e1423; --burgundy-400: #9b2335;
+    --parchment-100: #f3e7c9; --ink-900: #2a1d0f;
+    --text-100: #efe6d2; --text-300: #b9ad94;
+    --neu-dark: rgba(0, 0, 0, 0.6);
+    --neu-light: rgba(255, 255, 255, 0.035);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(circle at 30% 0%, var(--night-700), var(--night-900) 70%);
+    color: var(--text-100);
+    font-family: "Cormorant Garamond", "PT Serif", serif;
+    padding: 2.5rem 1.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 2.5rem;
+  }
+  h1, h2 { font-family: "Yeseva One", "Philosopher", serif; letter-spacing: 0.02em; margin: 0; }
+  h1 { font-size: 1.4rem; color: var(--gold-300); text-align: center; }
+  .section-label { font-family: "Philosopher", serif; font-size: 0.8rem; color: var(--text-300); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; }
+  .neu-panel {
+    width: 260px; padding: 1.5rem; border-radius: 22px; background: var(--night-800);
+    box-shadow: 10px 10px 20px var(--neu-dark), -6px -6px 16px var(--neu-light),
+      inset 0 0 0 1px rgba(201, 162, 74, 0.08);
+  }
+  .neu-panel h2 { font-size: 1.1rem; color: var(--gold-300); margin-bottom: 0.4rem; }
+  .neu-panel p { font-size: 1rem; color: var(--text-300); margin: 0; line-height: 1.4; }
+  .btn-gold {
+    font-family: "Philosopher", serif; font-size: 0.95rem; letter-spacing: 0.03em; color: var(--gold-300);
+    background: linear-gradient(150deg, var(--burgundy-400), var(--burgundy-600));
+    border: 1px solid rgba(201, 162, 74, 0.35); border-radius: 16px; padding: 0.85rem 1.8rem;
+    cursor: pointer; box-shadow: 7px 7px 14px var(--neu-dark), -4px -4px 10px var(--neu-light);
+    transition: box-shadow 0.12s ease, transform 0.12s ease;
+  }
+  .btn-gold:hover { transform: translateY(-1px); }
+  .btn-gold:active {
+    transform: translateY(0);
+    box-shadow: inset 5px 5px 10px rgba(0,0,0,0.55), inset -3px -3px 8px rgba(255,255,255,0.03);
+  }
+  .star-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem; font-family: "Philosopher", serif;
+    font-size: 1rem; color: var(--gold-300); background: var(--night-700); border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    box-shadow: inset 4px 4px 9px rgba(0,0,0,0.55), inset -3px -3px 7px rgba(255,255,255,0.03),
+      0 0 0 1px rgba(201,162,74,0.12);
+  }
+  .bottom-nav {
+    display: flex; gap: 0.5rem; background: var(--night-800); border-radius: 20px; padding: 0.5rem;
+    box-shadow: 8px 8px 18px var(--neu-dark), -5px -5px 14px var(--neu-light);
+  }
+  .bottom-nav button {
+    all: unset; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    font-family: "Philosopher", serif; font-size: 0.65rem; color: var(--text-300);
+    padding: 0.5rem 0.9rem; border-radius: 14px; cursor: pointer;
+  }
+  .bottom-nav button.active {
+    color: var(--gold-300);
+    box-shadow: inset 3px 3px 7px rgba(0,0,0,0.5), inset -2px -2px 5px rgba(255,255,255,0.03);
+  }
+  .crest-placeholder {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--night-700);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Yeseva One", serif; font-size: 1.6rem; color: var(--gold-300);
+    box-shadow: 9px 9px 18px var(--neu-dark), -5px -5px 14px var(--neu-light);
+  }
+</style>
+</head>
+<body>
+  <h1>Неоморфизм × Dark Academia — одобренное направление (2026-12-06)</h1>
+  <div>
+    <div class="section-label">Карточки</div>
+    <div class="row">
+      <div class="neu-panel"><h2>Испытание</h2><p>«Тайная комната». Расшифруй надпись на двери.</p></div>
+      <div class="neu-panel"><h2>Факультет</h2><p>Гриффиндор · 128 мест в рейтинге факультетов</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Кнопка и бейдж звёзд</div>
+    <div class="row">
+      <button class="btn-gold">Начать приключение</button>
+      <div class="star-badge">⭐ 142</div>
+      <div class="crest-placeholder">Г</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Нижняя навигация (телефон)</div>
+    <div class="bottom-nav">
+      <button class="active">🏰<span>Главная</span></button>
+      <button>📜<span>Испытания</span></button>
+      <button>🎲<span>Игры</span></button>
+      <button>🏆<span>Рейтинг</span></button>
+      <button>⋯<span>Ещё</span></button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+-- 007_minigame_artifacts.sql
+-- Реализация kind='artifacts'. Анти-чит: клиенту уходит полный список зон, но НЕ то,
+-- в каких именно спрятаны артефакты — это секрет до самой проверки ответа.
+-- Порядок найденных зон не важен (сравниваем как множества, как multi-ответ в испытаниях).
+
+create or replace function public.fn_generate_minigame_puzzle(p_kind text, p_config jsonb, p_seed bigint)
+returns table (puzzle jsonb, solution jsonb)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_pairs int;
+  v_symbols jsonb;
+  v_symbol text;
+  v_layout jsonb := '[]'::jsonb;
+  v_pool text[] := '{}';
+  v_recipe_length int;
+  v_ingredients jsonb;
+  v_recipe jsonb;
+  v_shuffled_pool jsonb;
+  v_cipher text;
+  v_messages jsonb;
+  v_message text;
+  v_shift int;
+  v_encoded text;
+  v_zones jsonb;
+  v_items_to_find int;
+  v_hidden_zones jsonb;
+  v_shuffled_zones jsonb;
+begin
+  case p_kind
+    when 'memory' then
+      v_pairs := coalesce((p_config ->> 'pairs')::int, 8);
+      v_symbols := coalesce(p_config -> 'symbols_set', '["🦉","🐍","🦁","🦅","⚡","🔮","🗝️","🕯️","📜","🧪","🪄","🐸"]'::jsonb);
+      if jsonb_array_length(v_symbols) < v_pairs then
+        raise exception 'minigame_misconfigured' using detail = 'symbols_set shorter than pairs';
+      end if;
+      for v_symbol in
+        select * from jsonb_array_elements_text(v_symbols) order by random() limit v_pairs
+      loop
+        v_pool := v_pool || v_symbol || v_symbol;
+      end loop;
+      select coalesce(jsonb_agg(s order by r), '[]'::jsonb) into v_layout
+      from (select s, random() as r from unnest(v_pool) as s) shuffled;
+      return query select jsonb_build_object('layout', v_layout), jsonb_build_object('pairs', v_pairs);
+
+    when 'potions' then
+      v_recipe_length := coalesce((p_config ->> 'recipe_length')::int, 4);
+      v_ingredients := coalesce(
+        p_config -> 'ingredients',
+        '["Хвост саламандры","Сушёная поганка","Змеиная кожа","Лунный камень","Паучья лапка","Полынь","Перец огня","Толчёный кварц"]'::jsonb
+      );
+      if jsonb_array_length(v_ingredients) < v_recipe_length then
+        raise exception 'minigame_misconfigured' using detail = 'ingredients shorter than recipe_length';
+      end if;
+      select coalesce(jsonb_agg(v), '[]'::jsonb) into v_recipe
+      from (select value as v from jsonb_array_elements_text(v_ingredients) order by random() limit v_recipe_length) t;
+      select coalesce(jsonb_agg(v), '[]'::jsonb) into v_shuffled_pool
+      from (select value as v from jsonb_array_elements_text(v_ingredients) order by random()) t;
+      return query select
+        jsonb_build_object('ingredients', v_shuffled_pool, 'recipe_length', v_recipe_length),
+        jsonb_build_object('recipe', v_recipe);
+
+    when 'symbols' then
+      v_cipher := coalesce(p_config ->> 'cipher', 'caesar');
+      v_messages := coalesce(p_config -> 'messages', '["Тайная комната откроется только достойным"]'::jsonb);
+      select * into v_message from jsonb_array_elements_text(v_messages) order by random() limit 1;
+      if v_cipher = 'caesar' then
+        v_shift := coalesce((p_config ->> 'shift')::int, 1 + floor(random() * 25)::int);
+        v_encoded := public.fn_cyrillic_caesar(v_message, v_shift);
+        return query select jsonb_build_object('encoded', v_encoded, 'cipher', v_cipher), jsonb_build_object('plaintext', v_message);
+      elsif v_cipher = 'atbash' then
+        v_encoded := public.fn_cyrillic_atbash(v_message);
+        return query select jsonb_build_object('encoded', v_encoded, 'cipher', v_cipher), jsonb_build_object('plaintext', v_message);
+      else
+        raise exception 'minigame_misconfigured' using detail = 'unsupported cipher: ' || v_cipher;
+      end if;
+
+    when 'artifacts' then
+      v_zones := coalesce(
+        p_config -> 'zones',
+        '["Библиотека","Подземелья","Астрономическая башня","Теплицы","Большой зал","Запретный лес","Квиддичное поле","Совятня"]'::jsonb
+      );
+      v_items_to_find := coalesce((p_config ->> 'items_to_find')::int, 3);
+      if jsonb_array_length(v_zones) < v_items_to_find then
+        raise exception 'minigame_misconfigured' using detail = 'zones shorter than items_to_find';
+      end if;
+
+      select coalesce(jsonb_agg(v), '[]'::jsonb) into v_hidden_zones
+      from (select value as v from jsonb_array_elements_text(v_zones) order by random() limit v_items_to_find) t;
+      select coalesce(jsonb_agg(v), '[]'::jsonb) into v_shuffled_zones
+      from (select value as v from jsonb_array_elements_text(v_zones) order by random()) t;
+
+      return query select
+        jsonb_build_object('zones', v_shuffled_zones, 'items_to_find', v_items_to_find),
+        jsonb_build_object('hidden_zones', v_hidden_zones);
+
+    when 'spells', 'chess' then
+      raise exception 'minigame_kind_not_implemented_yet' using detail = p_kind;
+    else
+      raise exception 'unknown_minigame_kind';
+  end case;
+end;
+$$;
+revoke all on function public.fn_generate_minigame_puzzle(text, jsonb, bigint) from public, anon, authenticated;
+
+create or replace function public.fn_verify_minigame_solution(p_kind text, p_solution jsonb, p_submitted jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_pairs int;
+  v_moves int;
+  v_matched boolean;
+begin
+  case p_kind
+    when 'memory' then
+      v_pairs := (p_solution ->> 'pairs')::int;
+      v_matched := coalesce((p_submitted ->> 'matched')::boolean, false);
+      v_moves := coalesce((p_submitted ->> 'move_count')::int, 0);
+      return v_matched and v_moves >= v_pairs;
+
+    when 'potions' then
+      return (p_solution -> 'recipe') = (p_submitted -> 'order');
+
+    when 'symbols' then
+      return public.normalize_answer(p_solution ->> 'plaintext', false)
+           = public.normalize_answer(coalesce(p_submitted ->> 'answer', ''), false);
+
+    when 'artifacts' then
+      -- множества, не последовательности: порядок найденных зон не важен
+      return (
+        select coalesce(jsonb_agg(v order by v), '[]'::jsonb) from jsonb_array_elements_text(p_solution -> 'hidden_zones') v
+      ) = (
+        select coalesce(jsonb_agg(v order by v), '[]'::jsonb) from jsonb_array_elements_text(coalesce(p_submitted -> 'found_zones', '[]'::jsonb)) v
+      );
+
+    when 'spells', 'chess' then
+      raise exception 'minigame_kind_not_implemented_yet' using detail = p_kind;
+    else
+      raise exception 'unknown_minigame_kind';
+  end case;
+end;
+$$;
+revoke all on function public.fn_verify_minigame_solution(text, jsonb, jsonb) from public, anon, authenticated;
