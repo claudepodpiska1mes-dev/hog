@@ -54,8 +54,13 @@
   box-shadow: var(--neu-pressed);
 }
 
+/* Не opacity: полупрозрачный burgundy поверх светлого пергамента просвечивал почти в бледно-розовый,
+   текст было не видно. Непрозрачный приглушённый цвет читается одинаково на любом фоне. */
 .gold-button:disabled {
-  opacity: 0.5;
+  background: var(--night-700);
+  color: var(--text-300);
+  border-color: transparent;
+  box-shadow: none;
   cursor: not-allowed;
   transform: none;
 }

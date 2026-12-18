@@ -17,7 +17,8 @@
 }
 
 .minigames__meta {
-  color: var(--ink-muted);
+  color: var(--ink-900);
+  font-weight: 600;
   font-size: 0.85rem;
 }
 
