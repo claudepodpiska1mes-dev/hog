@@ -7,6 +7,8 @@
 
 .app-nav__item {
   all: unset;
+  box-sizing: border-box; /* `all: unset` reverts box-sizing to content-box — with width:100%
+    in the desktop sidebar (below) that let the item's own padding push it past the nav's edge. */
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -19,7 +19,7 @@
 }
 
 .game-shell__rules {
-  color: var(--text-300);
+  color: var(--ink-muted);
   margin-bottom: var(--space-4);
 }
 

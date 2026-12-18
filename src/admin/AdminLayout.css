@@ -26,9 +26,9 @@
 
 .admin-layout__link {
   all: unset;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  box-sizing: border-box;
   font-family: var(--font-ui);
   color: var(--text-300);
   padding: 0 0.75rem;

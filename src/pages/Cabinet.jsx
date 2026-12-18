@@ -71,19 +71,19 @@ export default function Cabinet() {
         <div className="cabinet__grid">
           <Parchment className="cabinet__tile">
             <StarBadge amount={stats.balance} title="Текущий баланс звёзд" />
-            <span>баланс звёзд</span>
+            <span className="cabinet__tile-label">баланс звёзд</span>
           </Parchment>
           <Parchment className="cabinet__tile">
             <strong>{stats.rank ?? '—'}</strong>
-            <span>место в рейтинге</span>
+            <span className="cabinet__tile-label">место в рейтинге</span>
           </Parchment>
           <Parchment className="cabinet__tile">
             <strong>{stats.solvedChallenges}</strong>
-            <span>испытаний решено</span>
+            <span className="cabinet__tile-label">испытаний решено</span>
           </Parchment>
           <Parchment className="cabinet__tile">
             <strong>{stats.completedMinigames}</strong>
-            <span>мини-игр пройдено</span>
+            <span className="cabinet__tile-label">мини-игр пройдено</span>
           </Parchment>
         </div>
       )}
