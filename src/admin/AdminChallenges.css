@@ -20,6 +20,7 @@
 
 .admin-challenges__add input {
   flex: 1;
+  font-family: var(--font-ui);
   padding: 0.5rem 0.7rem;
   background: var(--night-700);
   border: 1px solid rgba(201, 162, 74, 0.3);
@@ -43,16 +44,9 @@
   flex-wrap: wrap;
 }
 
-.admin-challenges__category header button {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
-  margin-left: 0.3rem;
+.admin-challenges__category-actions {
+  display: flex;
+  gap: 0.4rem;
 }
 
 .admin-challenges__category ul {

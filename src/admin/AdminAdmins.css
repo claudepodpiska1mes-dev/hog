@@ -24,7 +24,7 @@
 }
 
 .admin-admins__create input {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
   border: 1px solid rgba(201, 162, 74, 0.3);

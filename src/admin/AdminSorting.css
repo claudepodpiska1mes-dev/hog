@@ -20,6 +20,7 @@
 
 .admin-sorting__add input {
   flex: 1;
+  font-family: var(--font-ui);
   padding: 0.5rem 0.7rem;
   background: var(--night-700);
   border: 1px solid rgba(201, 162, 74, 0.3);
@@ -46,18 +47,13 @@
   font-size: 1.05rem;
 }
 
-.admin-sorting__question-actions button,
+.admin-sorting__question-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
 .admin-sorting__add-option {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
-  min-height: 36px;
-  margin-left: 0.3rem;
+  margin-top: var(--space-2);
 }
 
 .admin-sorting__question ul {
@@ -73,6 +69,7 @@
 }
 
 .admin-sorting__question li button {
+  font-family: var(--font-ui);
   background: none;
   border: none;
   color: var(--burgundy-400);

@@ -26,13 +26,15 @@
 
 .admin-layout__link {
   all: unset;
-  display: block;
-  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: var(--font-ui);
   color: var(--text-300);
-  padding: 0.65rem 0.75rem;
+  padding: 0 0.75rem;
+  height: 44px;
   border-radius: var(--radius-md);
   cursor: pointer;
-  min-height: 44px;
 }
 
 .admin-layout__link--active {

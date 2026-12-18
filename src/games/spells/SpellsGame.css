@@ -28,7 +28,7 @@
 
 .spells-game__form input {
   flex: 1;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 1.1rem;
   padding: 0.6rem 0.8rem;
   border-radius: 10px;

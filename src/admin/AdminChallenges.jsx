@@ -66,9 +66,11 @@ export default function AdminChallenges() {
         <section key={cat.id} className="admin-challenges__category">
           <header>
             <h2>{cat.title}</h2>
-            <div>
-              <button onClick={() => toggleCategoryOpen(cat)}>{cat.is_open ? 'Закрыть' : 'Открыть'}</button>
-              <button onClick={() => deleteCategory(cat.id)}>Удалить категорию</button>
+            <div className="admin-challenges__category-actions">
+              <GoldButton size="sm" variant="secondary" onClick={() => toggleCategoryOpen(cat)}>
+                {cat.is_open ? 'Закрыть' : 'Открыть'}
+              </GoldButton>
+              <GoldButton size="sm" variant="danger" onClick={() => deleteCategory(cat.id)}>Удалить категорию</GoldButton>
             </div>
           </header>
           <ul>

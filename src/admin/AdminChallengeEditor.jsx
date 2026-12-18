@@ -160,7 +160,7 @@ export default function AdminChallengeEditor() {
                 <button type="button" onClick={() => removeOption(o.id)}>✕</button>
               </div>
             ))}
-            <button type="button" onClick={addOption}>+ Вариант</button>
+            <GoldButton type="button" size="sm" variant="secondary" onClick={addOption}>+ Вариант</GoldButton>
             <p className="admin-challenge-editor__hint">Отметь галочкой/точкой правильный(е) вариант(ы).</p>
           </div>
         )}

@@ -173,19 +173,24 @@ export default function AdminPlayers() {
                     <td>{p.house ?? '—'}</td>
                     <td>{p.is_blocked ? 'Блокирован' : 'Активен'}</td>
                     <td className="admin-players__actions">
-                      <button disabled={busyId === p.id} onClick={() => handleAction(p.id, p.is_blocked ? 'unblock' : 'block')}>
+                      <GoldButton
+                        size="sm"
+                        variant={p.is_blocked ? 'secondary' : 'danger'}
+                        disabled={busyId === p.id}
+                        onClick={() => handleAction(p.id, p.is_blocked ? 'unblock' : 'block')}
+                      >
                         {p.is_blocked ? 'Разблокировать' : 'Блокировать'}
-                      </button>
-                      <button disabled={busyId === p.id} onClick={() => handleAction(p.id, 'reset')}>
+                      </GoldButton>
+                      <GoldButton size="sm" variant="secondary" disabled={busyId === p.id} onClick={() => handleAction(p.id, 'reset')}>
                         Сбросить пароль
-                      </button>
-                      <button disabled={busyId === p.id} onClick={() => handleAction(p.id, 'stars')}>
+                      </GoldButton>
+                      <GoldButton size="sm" variant="secondary" disabled={busyId === p.id} onClick={() => handleAction(p.id, 'stars')}>
                         Звёзды
-                      </button>
+                      </GoldButton>
                       {p.house && !p.sorting_allowed && (
-                        <button disabled={busyId === p.id} onClick={() => handleAction(p.id, 'resort')}>
+                        <GoldButton size="sm" variant="secondary" disabled={busyId === p.id} onClick={() => handleAction(p.id, 'resort')}>
                           Разрешить пересортировку
-                        </button>
+                        </GoldButton>
                       )}
                     </td>
                   </tr>

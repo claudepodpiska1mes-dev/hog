@@ -1,10 +1,12 @@
 .gold-button {
-  font-family: var(--font-heading);
+  font-family: var(--font-ui);
+  font-weight: 600;
   font-size: 1rem;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-md);
-  padding: 0.85rem 1.8rem;
-  min-height: 44px;
+  padding: 0 1.8rem;
+  height: 44px;
+  white-space: nowrap;
   cursor: pointer;
   border: 1px solid rgba(201, 162, 74, 0.35);
   transition: box-shadow 0.12s ease, transform 0.12s ease, opacity 0.12s ease;
@@ -25,6 +27,22 @@
   color: var(--text-100);
   background: var(--night-800);
   box-shadow: var(--neu-raised-sm), var(--neu-gold-hairline);
+}
+
+.gold-button--danger {
+  color: var(--burgundy-400);
+  background: var(--night-800);
+  box-shadow: var(--neu-raised-sm);
+  border-color: rgba(155, 35, 53, 0.4);
+}
+
+/* Компактный размер для плотных списков действий (админка): та же система, меньше высота. */
+.gold-button--sm {
+  height: 34px;
+  padding: 0 0.9rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  gap: 0.35rem;
 }
 
 .gold-button:hover:not(:disabled) {

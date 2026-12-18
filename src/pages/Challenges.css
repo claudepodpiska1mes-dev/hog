@@ -30,7 +30,7 @@
   padding: var(--space-4);
   min-height: 44px;
   box-shadow: var(--neu-raised-sm);
-  font-family: var(--font-heading);
+  font-family: var(--font-ui);
 }
 
 .challenges__status {

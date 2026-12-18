@@ -35,7 +35,7 @@
 
 .admin-players__create input,
 .admin-players__create textarea {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 1rem;
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
@@ -88,17 +88,6 @@
 
 .admin-players__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
-}
-
-.admin-players__actions button {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
-  min-height: 36px;
 }

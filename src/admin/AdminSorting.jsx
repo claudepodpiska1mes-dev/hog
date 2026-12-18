@@ -95,8 +95,10 @@ export default function AdminSorting() {
           <header>
             <h2>{q.text}</h2>
             <div className="admin-sorting__question-actions">
-              <button onClick={() => toggleActive(q)}>{q.is_active ? 'Скрыть' : 'Показать'}</button>
-              <button onClick={() => deleteQuestion(q.id)}>Удалить</button>
+              <GoldButton size="sm" variant="secondary" onClick={() => toggleActive(q)}>
+                {q.is_active ? 'Скрыть' : 'Показать'}
+              </GoldButton>
+              <GoldButton size="sm" variant="danger" onClick={() => deleteQuestion(q.id)}>Удалить</GoldButton>
             </div>
           </header>
           <ul>
@@ -107,7 +109,9 @@ export default function AdminSorting() {
               </li>
             ))}
           </ul>
-          <button className="admin-sorting__add-option" onClick={() => addOption(q.id)}>+ Вариант ответа</button>
+          <GoldButton size="sm" variant="secondary" className="admin-sorting__add-option" onClick={() => addOption(q.id)}>
+            + Вариант ответа
+          </GoldButton>
         </section>
       ))}
     </div>

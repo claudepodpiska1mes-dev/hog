@@ -26,7 +26,7 @@
   color: var(--gold-300);
   border: 1px dashed rgba(201, 162, 74, 0.4);
   border-radius: var(--radius-md);
-  font-family: var(--font-heading);
+  font-family: var(--font-ui);
   cursor: pointer;
 }
 
@@ -52,7 +52,7 @@
   border-radius: var(--radius-md);
   box-shadow: var(--neu-raised-sm);
   cursor: pointer;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
 }
 
 .potions-game__ingredient:disabled {

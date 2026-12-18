@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
 }
 
@@ -36,7 +36,7 @@
 .admin-challenge-editor__form input:not([type]),
 .admin-challenge-editor__form textarea,
 .admin-challenge-editor__form select {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 1rem;
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
@@ -72,6 +72,16 @@
   flex: 1;
 }
 
+.admin-challenge-editor__option-row button {
+  font-family: var(--font-ui);
+  background: none;
+  border: none;
+  color: var(--burgundy-400);
+  cursor: pointer;
+  height: 44px;
+  padding: 0 0.5rem;
+}
+
 .admin-challenge-editor__hint {
   color: var(--text-300);
   font-size: 0.8rem;
@@ -88,7 +98,7 @@
 }
 
 .admin-challenge-editor__form fieldset input {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
   border: 1px solid rgba(201, 162, 74, 0.3);

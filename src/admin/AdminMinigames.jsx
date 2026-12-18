@@ -158,8 +158,10 @@ export default function AdminMinigames() {
                 {g.is_enabled ? ' · включена' : ' · выключена'}
               </div>
               <div className="admin-minigames__actions">
-                <button onClick={() => toggleEnabled(g)}>{g.is_enabled ? 'Выключить' : 'Включить'}</button>
-                <button onClick={() => deleteGame(g.id)}>Удалить</button>
+                <GoldButton size="sm" variant="secondary" onClick={() => toggleEnabled(g)}>
+                  {g.is_enabled ? 'Выключить' : 'Включить'}
+                </GoldButton>
+                <GoldButton size="sm" variant="danger" onClick={() => deleteGame(g.id)}>Удалить</GoldButton>
               </div>
             </div>
 
@@ -172,7 +174,7 @@ export default function AdminMinigames() {
                   defaultValue={JSON.stringify(g.config ?? {}, null, 2)}
                   onChange={(e) => setEditingConfig((prev) => ({ ...prev, [g.id]: e.target.value }))}
                 />
-                <button onClick={() => saveConfig(g.id)}>Сохранить config</button>
+                <GoldButton size="sm" variant="secondary" onClick={() => saveConfig(g.id)}>Сохранить config</GoldButton>
               </div>
             )}
           </li>
@@ -240,8 +242,10 @@ function ChessPuzzles({ minigameId }) {
         {puzzles?.map((p) => (
           <li key={p.id}>
             <code>{p.data.fen}</code> — мат в {p.data.mate_in}, решение: {p.data.solution_moves.join(', ')}
-            <button onClick={() => toggleActive(p)}>{p.is_active ? 'Выключить' : 'Включить'}</button>
-            <button onClick={() => remove(p.id)}>Удалить</button>
+            <GoldButton size="sm" variant="secondary" onClick={() => toggleActive(p)}>
+              {p.is_active ? 'Выключить' : 'Включить'}
+            </GoldButton>
+            <GoldButton size="sm" variant="danger" onClick={() => remove(p.id)}>Удалить</GoldButton>
           </li>
         ))}
       </ul>

@@ -31,7 +31,7 @@
 
 .admin-minigames__form input,
 .admin-minigames__form select {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   padding: 0.5rem 0.7rem;
   border-radius: 10px;
   border: 1px solid rgba(201, 162, 74, 0.3);
@@ -44,6 +44,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   color: var(--text-300);
 }
@@ -74,16 +75,9 @@
   gap: var(--space-2);
 }
 
-.admin-minigames__actions button {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
-  margin-left: 0.3rem;
+.admin-minigames__actions {
+  display: flex;
+  gap: 0.4rem;
 }
 
 .admin-minigames__config,
@@ -104,16 +98,8 @@
   gap: var(--space-2);
 }
 
-.admin-minigames__config-edit button {
+.admin-minigames__config-edit .gold-button {
   align-self: flex-start;
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.8rem;
-  cursor: pointer;
 }
 
 .chess-puzzles {
@@ -134,7 +120,7 @@
 }
 
 .chess-puzzles__form input {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   padding: 0.4rem 0.6rem;
   border-radius: 8px;
   border: 1px solid rgba(201, 162, 74, 0.3);
@@ -154,12 +140,6 @@
   gap: 0.4rem;
 }
 
-.chess-puzzles li button {
+.chess-puzzles li .gold-button {
   margin-left: 0.4rem;
-  background: var(--night-700);
-  color: var(--text-100);
-  border: none;
-  border-radius: 6px;
-  padding: 0.2rem 0.5rem;
-  cursor: pointer;
 }
