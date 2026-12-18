@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold-300);
+  color: var(--ink-900);
   min-height: 44px;
   transition: box-shadow 0.15s ease;
 }

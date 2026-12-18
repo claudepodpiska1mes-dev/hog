@@ -31,8 +31,9 @@
 }
 
 .artifacts-game__zone--selected {
-  color: var(--gold-300);
-  box-shadow: var(--neu-pressed), 0 0 0 1px var(--gold-500);
+  background: var(--accent-dark-bg);
+  color: var(--accent-dark-text);
+  box-shadow: var(--neu-raised-sm), 0 0 0 1px var(--gold-500);
 }
 
 .artifacts-game__count {

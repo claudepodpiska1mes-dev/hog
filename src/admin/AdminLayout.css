@@ -19,7 +19,7 @@
 
 .admin-layout__brand {
   font-family: var(--font-heading);
-  color: var(--gold-300);
+  color: var(--burgundy-600);
   margin: 0 0 var(--space-4);
   padding: 0 0.5rem;
 }
@@ -38,8 +38,9 @@
 }
 
 .admin-layout__link--active {
-  color: var(--gold-300);
-  box-shadow: var(--neu-pressed);
+  background: var(--accent-dark-bg);
+  color: var(--accent-dark-text);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .admin-layout__signout {

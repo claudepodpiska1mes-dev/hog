@@ -6,7 +6,7 @@
 }
 
 .admin-admins h1 {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
 }
 
 .admin-admins__error {
@@ -70,6 +70,6 @@
 }
 
 .admin-admins__all {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
   font-size: 0.85rem;
 }

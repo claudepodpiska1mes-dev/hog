@@ -6,7 +6,7 @@
 
 .cabinet__title {
   font-size: clamp(1.4rem, 4vw, 2rem);
-  color: var(--gold-300);
+  color: var(--burgundy-600);
 }
 
 .cabinet__house {

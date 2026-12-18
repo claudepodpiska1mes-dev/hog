@@ -6,17 +6,10 @@
   color: var(--ink-900);
   border-radius: var(--radius-md);
   padding: var(--space-6);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 162, 74, 0.4);
+  box-shadow: 0 10px 22px rgba(154, 126, 82, 0.35), inset 0 0 0 1px rgba(201, 162, 74, 0.4);
   position: relative;
 }
 
 .parchment h2, .parchment h3 {
   color: var(--ink-900);
-}
-
-/* Глобальное правило `a { color: var(--gold-300) }` (theme.css) рассчитано на тёмный фон —
-   золотой текст на кремовом пергаменте почти не виден. Бургунди здесь даёт нужный контраст
-   и уже используется в палитре свитков (GoldButton, акценты). */
-.parchment a {
-  color: var(--burgundy-600);
 }

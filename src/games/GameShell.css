@@ -6,12 +6,12 @@
 }
 
 .game-shell__header h1 {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
 }
 
 .game-shell__timer {
   font-family: var(--font-heading);
-  color: var(--gold-300);
+  color: var(--ink-900);
   background: var(--night-800);
   box-shadow: var(--neu-raised-sm);
   border-radius: 999px;

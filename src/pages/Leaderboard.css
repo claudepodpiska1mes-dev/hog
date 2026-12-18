@@ -1,5 +1,5 @@
 .leaderboard__title {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
   margin-bottom: var(--space-4);
 }
 
@@ -23,8 +23,9 @@
 }
 
 .leaderboard__tabs button[aria-selected='true'] {
-  color: var(--gold-300);
-  box-shadow: var(--neu-pressed);
+  background: var(--accent-dark-bg);
+  color: var(--accent-dark-text);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .leaderboard__list {
@@ -61,6 +62,6 @@
 }
 
 .leaderboard__score {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
   font-family: var(--font-heading);
 }

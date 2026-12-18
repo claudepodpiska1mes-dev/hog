@@ -23,7 +23,7 @@
   min-height: 44px;
   padding: 0.5rem 0.8rem;
   background: var(--night-700);
-  color: var(--gold-300);
+  color: var(--ink-900);
   border: 1px dashed rgba(201, 162, 74, 0.4);
   border-radius: var(--radius-md);
   font-family: var(--font-ui);

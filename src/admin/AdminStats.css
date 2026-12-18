@@ -1,5 +1,5 @@
 .admin-stats h1 {
-  color: var(--gold-300);
+  color: var(--burgundy-600);
   margin-bottom: var(--space-4);
 }
 
@@ -25,7 +25,7 @@
 .admin-stats__tile strong {
   font-family: var(--font-display);
   font-size: 1.8rem;
-  color: var(--gold-300);
+  color: var(--ink-900);
 }
 
 .admin-stats__tile span {
