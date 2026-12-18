@@ -23,6 +23,18 @@
   margin-bottom: var(--space-4);
 }
 
+.game-shell__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.game-shell__meta {
+  font-family: var(--font-heading);
+  color: var(--ink-900);
+}
+
 .game-shell__result--win h1 {
   color: var(--success-500);
 }

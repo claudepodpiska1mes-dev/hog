@@ -26,7 +26,7 @@ const MESSAGES = {
   package_not_available: 'Этот пакет звёзд сейчас недоступен.',
 
   minigame_not_available: 'Эта мини-игра сейчас недоступна.',
-  no_attempts_left: 'Попытки на эту мини-игру закончились.',
+  no_attempts_left: 'Жизни на эту мини-игру закончились.',
   session_not_found: 'Игровая сессия не найдена — начни заново.',
   minigame_kind_not_implemented_yet: 'Эта мини-игра ещё не готова.',
   unknown_minigame_kind: 'Неизвестный тип мини-игры.',

@@ -56,11 +56,11 @@ export default function Minigames() {
             <Parchment key={g.id} className="minigames__card">
               <h2>{g.title}</h2>
               {g.description && <p>{g.description}</p>}
-              <p className="minigames__meta">{g.reward} ⭐ · попыток осталось: {Math.max(0, left)}</p>
+              <p className="minigames__meta">{g.reward} ⭐ · жизней осталось: {Math.max(0, left)}</p>
               {left > 0 ? (
                 <GoldButton as={Link} to={`/minigames/${g.id}`}>Играть</GoldButton>
               ) : (
-                <GoldButton disabled>Попытки закончились</GoldButton>
+                <GoldButton disabled>Жизни закончились</GoldButton>
               )}
             </Parchment>
           );

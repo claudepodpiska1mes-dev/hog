@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import Parchment from '../components/Parchment.jsx';
 import CandleLoader from '../components/CandleLoader.jsx';
 import GameShell from '../games/GameShell.jsx';
@@ -22,18 +23,24 @@ const GAME_COMPONENTS = {
 
 export default function MinigamePlay() {
   const { id } = useParams();
+  const { profile } = useAuth();
   const [minigame, setMinigame] = useState(null);
+  const [attemptsLeft, setAttemptsLeft] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    supabase.from('minigames').select('*').eq('id', id).single().then(({ data, error: err }) => {
-      if (err) {
+    Promise.all([
+      supabase.from('minigames').select('*').eq('id', id).single(),
+      supabase.from('minigame_sessions').select('id', { count: 'exact', head: true }).eq('user_id', profile.id).eq('minigame_id', id),
+    ]).then(([g, s]) => {
+      if (g.error) {
         setError('Эта мини-игра недоступна.');
         return;
       }
-      setMinigame(data);
+      setMinigame(g.data);
+      setAttemptsLeft(Math.max(0, g.data.max_attempts - (s.count ?? 0)));
     });
-  }, [id]);
+  }, [id, profile.id]);
 
   if (error) {
     return (
@@ -57,7 +64,7 @@ export default function MinigamePlay() {
   }
 
   return (
-    <GameShell minigame={minigame}>
+    <GameShell minigame={minigame} attemptsLeft={attemptsLeft}>
       {({ puzzle, submit, submitting }) => <GameComponent puzzle={puzzle} submit={submit} submitting={submitting} />}
     </GameShell>
   );

@@ -10,8 +10,15 @@ import './GameShell.css';
 /**
  * Общая оболочка мини-игры: старт сессии, таймер, сдача решения, экран результата.
  * Конкретная игра получает (puzzle, submit, timeLeft) и сама рисует поле.
+ *
+ * Сессия стартует только по явному клику «Играть» (см. started), а не при монтировании
+ * компонента — иначе простое возвращение на /minigames/:id кнопкой «Назад» браузера
+ * (например, после перехода по боковой панели в другой раздел и обратно) тихо тратило
+ * бы попытку/жизнь на сервере без намерения игрока (реальная жалоба: «некоторые игры
+ * можно перезапускать и получать много звёзд»).
  */
-export default function GameShell({ minigame, children }) {
+export default function GameShell({ minigame, attemptsLeft, children }) {
+  const [started, setStarted] = useState(false);
   const [session, setSession] = useState(null); // {session_id, puzzle, time_limit_sec}
   const [startError, setStartError] = useState('');
   const [timeLeft, setTimeLeft] = useState(null);
@@ -21,6 +28,7 @@ export default function GameShell({ minigame, children }) {
   const startedRef = useRef(false);
 
   useEffect(() => {
+    if (!started) return;
     // Защита от двойного вызова: start_minigame — не идемпотентный side-effect
     // (создаёт сессию и тратит попытку на сервере), а StrictMode в dev-режиме
     // намеренно монтирует/размонтирует/монтирует эффекты заново, чтобы ловить
@@ -36,7 +44,7 @@ export default function GameShell({ minigame, children }) {
       setSession(data);
       if (data.time_limit_sec) setTimeLeft(data.time_limit_sec);
     });
-  }, [minigame.id]);
+  }, [started, minigame.id]);
 
   useEffect(() => {
     if (timeLeft === null || result) return;
@@ -64,6 +72,28 @@ export default function GameShell({ minigame, children }) {
     setResult(data);
   }
 
+  if (!started) {
+    const noLives = attemptsLeft != null && attemptsLeft <= 0;
+    return (
+      <div className="game-shell container fade-in">
+        <Parchment className="game-shell__intro">
+          <h1>{minigame.title}</h1>
+          {minigame.rules && <p className="game-shell__rules">{minigame.rules}</p>}
+          <p className="game-shell__meta">
+            {minigame.reward} ⭐
+            {attemptsLeft != null && <> · жизней осталось: {Math.max(0, attemptsLeft)}</>}
+          </p>
+          {noLives ? (
+            <GoldButton disabled>Жизни закончились</GoldButton>
+          ) : (
+            <GoldButton type="button" onClick={() => setStarted(true)}>Играть</GoldButton>
+          )}
+          <Link to="/minigames">← К мини-играм</Link>
+        </Parchment>
+      </div>
+    );
+  }
+
   if (startError) {
     return (
       <div className="game-shell container">
@@ -83,7 +113,7 @@ export default function GameShell({ minigame, children }) {
           <p>
             {result.success
               ? `Награда: +${result.reward} ⭐`
-              : 'Попробуй ещё раз, если остались попытки.'}
+              : 'Ты теряешь жизнь. Попробуй ещё раз, если остались жизни.'}
           </p>
           <GoldButton as={Link} to="/minigames">К мини-играм</GoldButton>
         </Parchment>
@@ -97,7 +127,6 @@ export default function GameShell({ minigame, children }) {
         <h1>{minigame.title}</h1>
         {timeLeft !== null && <span className="game-shell__timer">⏳ {timeLeft}с</span>}
       </header>
-      {minigame.rules && <p className="game-shell__rules">{minigame.rules}</p>}
       {children({ puzzle: session.puzzle, submit, submitting })}
     </div>
   );
