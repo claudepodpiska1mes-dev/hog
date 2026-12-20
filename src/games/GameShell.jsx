@@ -77,6 +77,7 @@ export default function GameShell({ minigame, attemptsLeft, children }) {
     return (
       <div className="game-shell container fade-in">
         <Parchment className="game-shell__intro">
+          <img className="game-shell__icon" src={`${import.meta.env.BASE_URL}minigame-icons/${minigame.kind}.png`} alt="" aria-hidden="true" />
           <h1>{minigame.title}</h1>
           {minigame.rules && <p className="game-shell__rules">{minigame.rules}</p>}
           <p className="game-shell__meta">

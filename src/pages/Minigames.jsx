@@ -54,7 +54,10 @@ export default function Minigames() {
           const left = g.max_attempts - used;
           return (
             <Parchment key={g.id} className="minigames__card">
-              <h2>{g.title}</h2>
+              <div className="minigames__card-head">
+                <img className="minigames__icon" src={`${import.meta.env.BASE_URL}minigame-icons/${g.kind}.png`} alt="" aria-hidden="true" />
+                <h2>{g.title}</h2>
+              </div>
               {g.description && <p>{g.description}</p>}
               <p className="minigames__meta">{g.reward} ⭐ · жизней осталось: {Math.max(0, left)}</p>
               {left > 0 ? (

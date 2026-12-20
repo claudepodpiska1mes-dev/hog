@@ -30,6 +30,12 @@
   gap: var(--space-3);
 }
 
+.game-shell__icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
 .game-shell__meta {
   font-family: var(--font-heading);
   color: var(--ink-900);

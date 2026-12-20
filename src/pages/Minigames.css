@@ -22,6 +22,19 @@
   font-size: 0.85rem;
 }
 
+.minigames__card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.minigames__icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 /* Карточки растянуты по высоте строки грида (длина описания у игр разная) — кнопка всегда
    прижата к низу карточки, поэтому ряд кнопок выровнен по одной линии независимо от текста. */
 .minigames__card .gold-button {
