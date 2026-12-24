@@ -43,6 +43,11 @@
   box-shadow: var(--neu-raised-sm);
 }
 
+/* См. AppNav.css: тот же тёмный акцентный бейдж, та же причина перекрасить контур фокуса. */
+.admin-layout__link--active:focus-visible {
+  outline-color: var(--gold-300);
+}
+
 .admin-layout__signout {
   margin-top: auto;
   color: var(--burgundy-400);
